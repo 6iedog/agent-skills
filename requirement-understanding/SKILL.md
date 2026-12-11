@@ -1,6 +1,6 @@
 ---
 name: requirement-understanding
-description: 用户提出新功能、要求“实现这个需求”、希望分析业务或纠正需求理解时，从业务说明入手逐项确认。交付需求说明书并提示如何制定任务计划。
+description: 用户已有工单、需求稿或已确认的需求，需要结合项目业务说明、领域库、设计稿和代码核实业务行为时使用。模糊想法先用 requirement-discovery 澄清。
 ---
 
 # 需求理解

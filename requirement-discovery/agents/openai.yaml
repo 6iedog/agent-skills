@@ -1,0 +1,3 @@
+interface:
+  display_name: "需求探索与对齐"
+  short_description: "从一句话逐轮澄清需求，并用图形或交互草图确认"

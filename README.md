@@ -35,6 +35,7 @@ npx skills add 6iedog/agent-skills -g -a trae-cn -y
 | `component-create` | 为具体组件消歧并编写组件规格 | 新建组件、描述不明确、补充组件规格 |
 | `conversation-decision-log` | 将对话中确认的决策和待确认问题整理到项目文档 | 需求讨论需要保留决策依据时 |
 | `daily-brief` | 生成含图片和逐条语音的单文件新闻早报，领域由调用方指定 | 生成每日简报、行业晨报或近期动态汇总 |
+| `requirement-discovery` | 从模糊想法逐轮澄清需求，并用图示或交互草图对齐理解 | 只有一句话、想法或模糊愿望时 |
 | `requirement-understanding` | 分析业务说明并整理需求 | 提出新功能、澄清或纠正需求理解 |
 | `requirement-task-planning` | 将已确认需求拆解为含依赖和测试用例的任务计划 | 制定实施计划或推进尚无任务树的需求 |
 | `requirement-task-execution` | 根据现有需求和任务状态接续实现与验收 | 实现功能、执行任务或继续上次的需求 |
