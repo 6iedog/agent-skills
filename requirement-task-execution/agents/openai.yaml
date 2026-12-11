@@ -1,0 +1,3 @@
+interface:
+  display_name: "需求任务执行"
+  short_description: "按用户流程执行任务，结合测试驱动、接口契约和设计稿对照逐项验收"

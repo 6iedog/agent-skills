@@ -93,7 +93,7 @@ docs/components/
 ```
 1 项目级：    .trae/skills/component-create/references/preset/
 2 用户级：    ~/.trae-cn/skills/component-create/references/preset/
-3 本仓库开发： skills/component-create/references/preset/
+3 本仓库开发： component-create/references/preset/
 ```
 
 依次探测，找到即用；**都找不到 → 降级**：只用 `references/review.md` 的通用清单判定，不依赖预设提示词。
