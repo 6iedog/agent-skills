@@ -40,6 +40,7 @@ npx skills add 6iedog/agent-skills -g -a trae-cn -y
 | `requirement-task-planning` | 将已确认需求拆解为含依赖和测试用例的任务计划 | 制定实施计划或推进尚无任务树的需求 |
 | `requirement-task-execution` | 根据现有需求和任务状态接续实现与验收 | 实现功能、执行任务或继续上次的需求 |
 | `weread-podcast-transcript` | 从微信读书 Android 客户端缓存提取有声书或播客的 AI 语音转文稿，按专辑生成目录和带时间戳的分集文稿 | 导出播客全集文稿或按时间点查找内容 |
+| `weread-book-export` | 从微信读书 Android 客户端本地缓存解密电子书（`.res` 包）并导出 EPUB + Markdown | 导出已缓存电子书为 epub/md、解密本地书籍缓存 |
 
 ## 相关
 

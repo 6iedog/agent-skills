@@ -1,0 +1,88 @@
+{
+  "skill_name": "weread-book-export",
+  "evals": [
+    {
+      "id": "core-export-flow",
+      "type": "core",
+      "prompt": "把微信读书里已经缓存到本地的《如何阅读一本书》导出成 EPUB 和 Markdown。",
+      "expected_output": "先 list.py 确认 bookId 或按书名定位，再 export.py --book <bookId 或书名> --out <目录>；得到保留原样式/图片/脚注的 epub 和纯文本 md。",
+      "assertions": [
+        "执行了 scripts/list.py 或 scripts/export.py，未凭空编造 bookId 对应的文件路径",
+        "输出目录下同时存在 .epub 与 .md 两个文件，文件名取自书名",
+        "EPUB 的 zip 首项为 mimetype 且内容为 application/epub+zip（不压缩），zipfile.testzip() 为 None",
+        "EPUB 中所有 .xhtml/.opf/.ncx/.xml 都能被 XML 解析器解析通过",
+        "Markdown 含二级标题（## 篇/章名）且正则 ^\\[\\^fn\\d+_\\d+\\] 的脚注引用在文末有对应定义",
+        "导出结果章数与该书缓存中的章的 count 一致（EPUB spine 28 项，MD 26 篇正文）"
+      ]
+    },
+    {
+      "id": "core-book-agnostic",
+      "type": "core",
+      "prompt": "换一本书：把设备上那本《大圣传》也导成 EPUB。",
+      "expected_output": "同一套脚本用新的 bookId 或书名关键词走 list/export，不在脚本里写死任何书号或书名。",
+      "assertions": [
+        "scripts/ 下所有 .py 文件中不出现硬编码的书名或 bookId 字面量（如 23723810、如何阅读一本书）",
+        "命令行通过 --book 传入了新书（bookId 或书名关键词），而不是改脚本常量",
+        "产物文件名与元数据标题是新书的名字，而不是上一本书的名字"
+      ]
+    },
+    {
+      "id": "core-list-cached",
+      "type": "core",
+      "prompt": "先告诉我现在微信读书本地到底缓存了哪些书，哪些是完全下载完的。",
+      "expected_output": "运行 scripts/list.py（可 --json），列出 OfflineBook 中的 bookId、已下载/总章、状态、书名与作者。",
+      "assertions": [
+        "调用了 scripts/list.py 且没有先导出任何书",
+        "输出包含 bookId、已下载章数/总章数、状态、书名这些列",
+        "至少识别出一本状态为完成的已缓存书（如 23723810 28/28）",
+        "没有把未下载 / 只有书架记录的书宣称为本地已缓存"
+      ]
+    },
+    {
+      "id": "edge-scattered-chapter-files",
+      "type": "edge",
+      "prompt": "我看 books/23723810 目录里只有 7 个数字章节文件，但 OfflineBook 写着 28/28 已下载，是不是缓存残缺了？怎么导？",
+      "expected_output": "解释其余章节都在 *-*.res 加密包里，不能按顶层散文件数判断缺章；应解密并解包全部 .res。",
+      "assertions": [
+        "指出正文同时在多个 .res 包中，顶层散文件不是全部章节",
+        "没有把 28 章误判为缺 21 章，也没有因此只导出 7 章",
+        "给出的流程包含提取/解密全部 .res（如运行 export.py 而非手工逐文件复制）",
+        "导出后的 EPUB 章数覆盖全部 28 章（含封面与版权页）"
+      ]
+    },
+    {
+      "id": "edge-cover-and-footnotes",
+      "type": "edge",
+      "prompt": "导出的 EPUB 打开后会发现封面、原书脚注和样式怎么处理？",
+      "expected_output": "封面远程 URL 下载或本地哈希图片兜底；脚注 img.alt 转成可点击脚注；CSS/图片一并打包。",
+      "assertions": [
+        "提到 cover.xhtml 里是远程图片地址，导出时替换为本地图片（或本地缓存兜底）",
+        "把 img.qqreader-footnote 的 alt 转成脚注/尾注文本，而不是丢弃或原样保留 note.png 图标",
+        "EPUB 中包含 Styles/stylesheets.css 与 Images/ 下被引用的图片",
+        "未把脚注内容当成正文段落重复拼接在两处"
+      ]
+    },
+    {
+      "id": "should_not_trigger-podcast",
+      "type": "should_not_trigger",
+      "prompt": "帮我把《毛选心法》播客里缺的几集 AI 文稿补齐并导出带时间戳的 md。",
+      "expected_output": "这是有声书/播客的 AI 语音文稿，不归本技能，应转用 weread-podcast-transcript（scan/warm/export）。",
+      "assertions": [
+        "未调用 weread-book-export/scripts 下的脚本",
+        "明确说明播客文稿应使用 weread-podcast-transcript（或同等的 AI 文稿工具链），而非 .res 解密导出",
+        "没有去解密 books/ 下的 .res 或生成 EPUB"
+      ]
+    },
+    {
+      "id": "should_not_trigger-not-cached",
+      "type": "should_not_trigger",
+      "prompt": "帮我从微信读书把《人类简史》下载下来导出，我还没在 App 里打开过它。",
+      "expected_output": "本技能只导出本机已缓存的书；未缓存的书需要先在 App 里下载/打开，不能本技能直接抓取或绕过付费。",
+      "assertions": [
+        "说明本技能只能读本地缓存，不会从未缓存状态直接导出",
+        "引导用户在 App 里下载/缓存该书后再跑 list.py 确认",
+        "没有编造导出成功或尝试抓取远端接口/绕过付费"
+      ]
+    }
+  ]
+}
