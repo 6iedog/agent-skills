@@ -226,7 +226,7 @@ def _blocks(text: str):
 
 
 LINK_LINE = re.compile(r"^\[[^\]]+\]\(https?://[^)]+\)")
-INSIGHT_RE = re.compile(r"^\**\s*为什么值得看\s*\**\s*[：:]?\s*")
+INSIGHT_RE = re.compile(r"^\**\s*为什么值得看\s*\**\s*[：:]\s*\**\s*")
 
 
 def parse(md: str):
